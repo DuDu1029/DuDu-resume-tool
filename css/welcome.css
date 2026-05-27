@@ -1,0 +1,197 @@
+/* ==========================================
+   Welcome Splash Screen
+   ========================================== */
+
+#welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Inter', 'Noto Serif SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#welcome-overlay.dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---- Animated gradient background ---- */
+.welcome-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    #fef9f0 0%,
+    #f5f0eb 15%,
+    #eaf0f8 30%,
+    #f0e8f5 50%,
+    #fdf2e9 65%,
+    #f5f0eb 80%,
+    #fef9f0 100%
+  );
+  background-size: 600% 600%;
+  animation: welcome-gradient 18s ease infinite;
+}
+
+@keyframes welcome-gradient {
+  0%   { background-position: 0% 50%; }
+  25%  { background-position: 50% 0%; }
+  50%  { background-position: 100% 50%; }
+  75%  { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Floating orbs ---- */
+.welcome-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.welcome-orb-1 {
+  width: 320px; height: 320px;
+  background: #c4b5fd;
+  top: -60px; left: -40px;
+  animation: orb-float-1 12s ease-in-out infinite;
+}
+
+.welcome-orb-2 {
+  width: 260px; height: 260px;
+  background: #93c5fd;
+  bottom: -40px; right: -20px;
+  animation: orb-float-2 14s ease-in-out infinite;
+}
+
+.welcome-orb-3 {
+  width: 180px; height: 180px;
+  background: #fde68a;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orb-float-3 10s ease-in-out infinite;
+}
+
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(60px, 40px) scale(1.15); }
+  66%  { transform: translate(-20px, -30px) scale(0.9); }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(-50px, -30px) scale(1.1); }
+  66%  { transform: translate(30px, 20px) scale(0.85); }
+}
+
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%  { transform: translate(-30%, -70%) scale(1.2); }
+}
+
+/* ---- Content wrapper ---- */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 600px;
+  animation: welcome-fade-in 0.8s ease both;
+}
+
+@keyframes welcome-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Slogan ---- */
+.welcome-slogan {
+  display: block;
+  font-weight: 400;
+  color: #3d3a38;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+}
+
+.welcome-slogan-line1 {
+  font-size: 1.75rem;
+  line-height: 1.6;
+  margin-bottom: 4px;
+  animation: welcome-fade-in 0.8s ease 0.15s both;
+}
+
+.welcome-slogan-line2 {
+  font-size: 1.75rem;
+  line-height: 1.6;
+  margin-bottom: 48px;
+  animation: welcome-fade-in 0.8s ease 0.35s both;
+}
+
+/* ---- CTA Button ---- */
+.welcome-btn {
+  display: inline-block;
+  padding: 16px 48px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(99, 102, 241, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: btn-breathe 3s ease-in-out infinite,
+             welcome-fade-in 0.8s ease 0.55s both;
+}
+
+.welcome-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5);
+}
+
+.welcome-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+@keyframes btn-breathe {
+  0%, 100% { box-shadow: 0 6px 28px rgba(99, 102, 241, 0.35); }
+  50%      { box-shadow: 0 10px 36px rgba(139, 92, 246, 0.55); }
+}
+
+/* ---- Mobile adjustments ---- */
+@media (max-width: 600px) {
+  .welcome-slogan-line1,
+  .welcome-slogan-line2 {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+  .welcome-slogan-line2 {
+    margin-bottom: 36px;
+  }
+  .welcome-btn {
+    padding: 14px 36px;
+    font-size: 1rem;
+  }
+  .welcome-orb-1 { width: 180px; height: 180px; }
+  .welcome-orb-2 { width: 150px; height: 150px; }
+  .welcome-orb-3 { width: 100px; height: 100px; }
+}
+
+@media (max-width: 380px) {
+  .welcome-slogan-line1,
+  .welcome-slogan-line2 {
+    font-size: 1.1rem;
+  }
+  .welcome-btn {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+}

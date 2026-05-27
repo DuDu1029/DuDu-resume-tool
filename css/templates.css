@@ -1,0 +1,253 @@
+/* === Resume Template Base === */
+.resume-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 18mm;
+  font-size: 11pt;
+  line-height: 1.55;
+  color: #1a1a1a;
+  background: #fff;
+  font-family: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.resume-page h1 { font-size: 22pt; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.3px; }
+.resume-page h2 { font-size: 13pt; font-weight: 600; margin: 0 0 10px; }
+.resume-page h3 { font-size: 11.5pt; font-weight: 600; margin: 0 0 4px; }
+.resume-page p { margin: 0 0 6px; }
+.resume-page ul { padding-left: 18px; margin: 4px 0 0; }
+.resume-page li { margin-bottom: 3px; }
+
+.resume-section { margin-bottom: 16px; }
+.resume-section-title {
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+}
+
+.resume-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 9pt;
+  border-radius: 3px;
+  margin: 0 4px 4px 0;
+}
+
+/* ============================================ */
+/* Template: Minimal （简约）                    */
+/* ============================================ */
+.tpl-minimal .resume-page {
+  font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding: 22mm 20mm;
+}
+
+.tpl-minimal .resume-page h1 {
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.tpl-minimal .resume-section-title {
+  border-bottom: 1px solid #e5e5e5;
+  color: #333;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-align: center;
+  font-size: 10pt;
+}
+
+.tpl-minimal .resume-tag {
+  background: #f5f5f5;
+  color: #555;
+  border-radius: 2px;
+}
+
+.tpl-minimal .contact-row {
+  text-align: center;
+  font-size: 9.5pt;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+.tpl-minimal .contact-row span { margin: 0 10px; }
+
+/* ============================================ */
+/* Template: Business （商务）                   */
+/* ============================================ */
+.tpl-business .resume-page {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding: 18mm 18mm;
+}
+
+.tpl-business .resume-page h1 {
+  font-weight: 700;
+  color: #1a3a5c;
+  border-bottom: 2.5px solid #1a3a5c;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+}
+
+.tpl-business .resume-section-title {
+  background: #1a3a5c;
+  color: #fff;
+  padding: 3px 10px;
+  font-size: 10pt;
+  letter-spacing: 2px;
+  display: inline-block;
+}
+
+.tpl-business .resume-tag {
+  background: #1a3a5c;
+  color: #fff;
+  font-size: 8.5pt;
+}
+
+.tpl-business .contact-row {
+  font-size: 9.5pt;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.tpl-business .contact-row span { margin-right: 16px; }
+
+.tpl-business .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tpl-business .item-header .date {
+  font-size: 9pt;
+  color: #777;
+  white-space: nowrap;
+}
+
+.tpl-business .item-sub {
+  font-size: 10pt;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+/* ============================================ */
+/* Template: Creative （文艺）                   */
+/* ============================================ */
+.tpl-creative .resume-page {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding: 0;
+  display: flex;
+}
+
+.tpl-creative .creative-sidebar {
+  width: 32%;
+  background: #2d3436;
+  color: #dfe6e9;
+  padding: 20mm 5mm 20mm 10mm;
+}
+
+.tpl-creative .creative-sidebar h1 {
+  color: #fff;
+  font-size: 16pt;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tpl-creative .creative-sidebar .subtitle {
+  font-size: 10pt;
+  color: #74b9ff;
+  margin-bottom: 18px;
+}
+
+.tpl-creative .creative-sidebar .sidebar-section {
+  margin-bottom: 16px;
+}
+
+.tpl-creative .creative-sidebar .sidebar-section h3 {
+  color: #dfe6e9;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #636e72;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.tpl-creative .creative-sidebar p,
+.tpl-creative .creative-sidebar li {
+  font-size: 9pt;
+  color: #b2bec3;
+}
+
+.tpl-creative .creative-main {
+  width: 68%;
+  padding: 20mm 10mm 20mm 8mm;
+}
+
+.tpl-creative .creative-main .resume-section-title {
+  color: #2d3436;
+  border-bottom: 2px solid #2d3436;
+  padding-bottom: 2px;
+  letter-spacing: 2px;
+  font-size: 10pt;
+}
+
+.tpl-creative .resume-tag {
+  background: #2d3436;
+  color: #dfe6e9;
+}
+
+.tpl-creative .contact-row {
+  font-size: 9pt;
+  color: #b2bec3;
+  margin-bottom: 12px;
+}
+
+.tpl-creative .contact-row span { display: block; margin-bottom: 2px; }
+
+/* ============================================ */
+/* Template: Finance — negative margin overflow */
+/* ============================================ */
+.tpl-finance .resume-page { overflow: hidden; }
+
+/* ============================================ */
+/* Mobile: override template quirks             */
+/* ============================================ */
+@media (max-width: 767px) {
+  /* Finance: remove negative margin header on mobile */
+  .tpl-finance .resume-page > div:first-child {
+    margin-left: -8mm !important;
+    margin-right: -8mm !important;
+    margin-top: -8mm !important;
+    padding: 12px 16px !important;
+  }
+  /* Tech-dev: restore monospace readability */
+  .tpl-tech-dev .resume-page { font-size: 9pt !important; padding: 8mm 8mm !important; }
+  /* All new templates: ensure full width scaling */
+  .tpl-minimal-biz .resume-page,
+  .tpl-fresh-campus .resume-page,
+  .tpl-creative-dsgn .resume-page,
+  .tpl-finance .resume-page,
+  .tpl-marketing .resume-page,
+  .tpl-education .resume-page,
+  .tpl-compact .resume-page,
+  .tpl-artistic .resume-page,
+  .tpl-tech-blue .resume-page,
+  .tpl-tech-dev .resume-page {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 10mm 8mm !important;
+    font-size: 9pt !important;
+  }
+  /* Artistic: reduce serif padding */
+  .tpl-artistic .resume-page { padding: 10mm 8mm !important; }
+  /* Compact: adjust line-height for readability */
+  .tpl-compact .resume-page { line-height: 1.5 !important; }
+}
+
+/* === A4 Paper Effect in Preview === */
+#resume-preview {
+  transition: opacity 0.15s ease;
+}
+
+#resume-preview.switching { opacity: 0.6; }

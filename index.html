@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="嘟嘟简历生成器 — 免费在线简历制作工具，多模板、一键导出PDF">
+  <title>嘟嘟简历生成器</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236366F1'/><path d='M7 7.5C7 6.672 7.672 6 8.5 6H18.586L24 11.414V24.5C24 25.328 23.328 26 22.5 26H8.5C7.672 26 7 25.328 7 24.5V7.5Z' fill='white' fill-opacity='0.95'/><rect x='10' y='13' width='10' height='1.8' rx='0.9' fill='%238B5CF6'/><rect x='10' y='17' width='8' height='1.8' rx='0.9' fill='%23A78BFA'/><rect x='10' y='21' width='6' height='1.8' rx='0.9' fill='%23C4B5FD'/></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#eff6ff', 500: '#2563EB', 600: '#1D4ED8', 700: '#1E40AF' },
+            accent: { 500: '#7C3AED', 600: '#6D28D9' },
+          },
+          fontFamily: { sans: ['Inter', ...'system-ui,sans-serif'.split(',')] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/templates.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <style>
+    /* === Mobile Responsive === */
+    @media (max-width: 767px) {
+      :root {
+        --form-panel-width: 100%;
+        --nav-height: 52px;
+      }
+      #main-content { flex-direction: column; }
+      #form-panel {
+        width: 100%;
+        min-width: 100%;
+        border-right: none;
+      }
+      #form-scroll { padding: var(--space-md); padding-bottom: 80px; }
+      #preview-panel {
+        width: 100%;
+        display: none;
+      }
+      #preview-scroll { padding: var(--space-md); padding-bottom: 80px; }
+      #resume-preview {
+        width: 100% !important;
+        min-height: auto !important;
+        transform: none !important;
+      }
+      #resume-preview .resume-page {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 12mm 8mm !important;
+        font-size: 10pt !important;
+      }
+      #mobile-tabs { display: flex !important; }
+      .stepper { padding: var(--space-sm) var(--space-md); }
+      .stepper-label { display: none; }
+      .stepper-line { width: 12px; }
+      #preview-toolbar { flex-wrap: wrap; gap: 4px; padding: var(--space-sm); }
+      .template-btn { padding: 4px 10px; font-size: var(--text-xs); }
+      .step-actions { padding: var(--space-sm) var(--space-md); }
+      #btn-export-png { display: none; }
+      .tpl-creative .resume-page { flex-direction: column !important; }
+      .tpl-creative .creative-sidebar { width: 100% !important; padding: 10mm 8mm !important; }
+      .tpl-creative .creative-main { width: 100% !important; padding: 10mm 8mm !important; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --nav-height: 48px; }
+      #top-nav { padding: 0 var(--space-md); }
+      .nav-brand { font-size: var(--text-base); }
+      .btn { padding: 6px 12px; font-size: var(--text-xs); }
+      #resume-preview .resume-page { padding: 8mm 6mm !important; font-size: 9pt !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Welcome Splash ===== -->
+  <div id="welcome-overlay">
+    <div class="welcome-bg"></div>
+    <div class="welcome-orb welcome-orb-1"></div>
+    <div class="welcome-orb welcome-orb-2"></div>
+    <div class="welcome-orb welcome-orb-3"></div>
+    <div class="welcome-content">
+      <p class="welcome-slogan welcome-slogan-line1">游戏规则当然要你自己制定</p>
+      <p class="welcome-slogan welcome-slogan-line2">愿你在往后的道路上烨烨生辉</p>
+      <button id="welcome-btn" class="welcome-btn">开始定制自己的人生</button>
+    </div>
+  </div>
+
+  <!-- ===== Top Navigation ===== -->
+  <header id="top-nav">
+    <div class="nav-brand">
+      <span class="logo-icon">
+        <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1.5C1 0.672 1.672 0 2.5 0H11.086L17 5.914V18.5C17 19.328 16.328 20 15.5 20H2.5C1.672 20 1 19.328 1 18.5V1.5Z" fill="white" fill-opacity="0.95"/>
+          <path d="M11 0V5.5H17" fill="white" fill-opacity="0.5"/>
+          <rect x="4" y="8" width="8" height="1.5" rx="0.75" fill="#6366F1"/>
+          <rect x="4" y="11.5" width="7" height="1.5" rx="0.75" fill="#8B5CF6"/>
+          <rect x="4" y="15" width="5" height="1.5" rx="0.75" fill="#A78BFA"/>
+        </svg>
+      </span>
+      <span>嘟嘟简历生成器</span>
+    </div>
+    <div class="nav-actions">
+      <span id="save-indicator"></span>
+      <button id="btn-export-png" class="btn btn-outline btn-sm" title="导出PNG图片">PNG</button>
+      <button id="btn-export-pdf" class="btn btn-primary btn-sm" title="导出PDF (快捷键 Ctrl+S)">导出PDF</button>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main id="main-content">
+
+    <!-- Left: Form Panel -->
+    <aside id="form-panel">
+      <!-- Stepper -->
+      <div class="stepper" id="stepper"></div>
+      <!-- Form scroll area -->
+      <div id="form-scroll"></div>
+      <!-- Step navigation -->
+      <div class="step-actions">
+        <button id="btn-prev" class="btn btn-outline">上一步</button>
+        <span style="font-size:var(--text-xs);color:var(--color-text-muted);">Ctrl + 方向键切换</span>
+        <button id="btn-next" class="btn btn-primary">下一步</button>
+      </div>
+    </aside>
+
+    <!-- Right: Preview Panel -->
+    <section id="preview-panel">
+      <!-- Template Picker -->
+      <div id="preview-toolbar">
+        <span style="font-size:var(--text-xs);color:var(--color-text-muted);margin-right:8px;">模板风格：</span>
+      </div>
+      <!-- Preview scroll area -->
+      <div id="preview-scroll">
+        <div id="resume-preview" class="tpl-minimal"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Mobile Tab Bar ===== -->
+  <nav id="mobile-tabs" style="display:none;position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--color-surface);border-top:1px solid var(--color-border);z-index:var(--z-sticky);">
+    <button id="mobile-tab-edit" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:transparent;font-size:var(--text-sm);font-weight:600;color:var(--color-text);cursor:pointer;">
+      <span>✏️</span> 编辑
+    </button>
+    <button id="mobile-tab-preview" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:transparent;font-size:var(--text-sm);font-weight:500;color:var(--color-text-muted);cursor:pointer;">
+      <span>👁</span> 预览
+    </button>
+  </nav>
+
+  <!-- ===== Toast Container ===== -->
+  <div id="toast-container"></div>
+
+  <!-- Welcome dismiss -->
+  <script>
+    document.getElementById('welcome-btn').addEventListener('click', function () {
+      document.getElementById('welcome-overlay').classList.add('dismissed');
+    });
+  </script>
+
+  <!-- ===== Scripts (order matters!) ===== -->
+  <!-- Utils -->
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/pdf.js"></script>
+
+  <!-- Core -->
+  <script src="js/store.js"></script>
+
+  <!-- Templates -->
+  <script src="js/templates/registry.js"></script>
+  <script src="js/templates/minimal.js"></script>
+  <script src="js/templates/business.js"></script>
+  <script src="js/templates/creative.js"></script>
+  <script src="js/templates/pack1.js"></script>
+  <script src="js/templates/pack2.js"></script>
+
+  <!-- Components -->
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/stepper.js"></script>
+  <script src="js/components/auto-save.js"></script>
+  <script src="js/components/preview-renderer.js"></script>
+  <script src="js/components/template-picker.js"></script>
+  <script src="js/components/form-renderer.js"></script>
+
+  <!-- AI -->
+  <script src="js/ai/polish.js"></script>
+
+  <!-- Form Sections -->
+  <script src="js/sections/personal-info.js"></script>
+  <script src="js/sections/education.js"></script>
+  <script src="js/sections/work-experience.js"></script>
+  <script src="js/sections/projects.js"></script>
+  <script src="js/sections/skills.js"></script>
+
+  <!-- App Entry -->
+  <script src="js/app.js"></script>
+
+  <!-- External: PDF Export Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</body>
+</html>
